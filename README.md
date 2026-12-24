@@ -67,3 +67,7 @@ curl -F image=@samples/bear.jpg -F language=vi http://127.0.0.1:5000/api/caption
 | `CAPTION_MODEL` | `Salesforce/blip-image-captioning-base` | `...-large` mô tả tốt hơn nhưng cần thêm khoảng 2 GB RAM |
 | `TRANSLATION_MODEL` | `VietAI/envit5-translation` | `Helsinki-NLP/opus-mt-en-vi` nhẹ hơn |
 | `CPU_DTYPE` | `bfloat16` | `float32` chính xác hơn một chút nhưng tốn gấp đôi RAM |
+
+## Tài liệu mô hình
+
+Xem [docs/MODEL.md](docs/MODEL.md): kiến trúc, số tham số và cách vận hành của BLIP-base và envit5.
