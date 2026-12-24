@@ -1,0 +1,26 @@
+<section id="architecture" class="dark num" lang="vi">
+<p class="eyebrow">Kiến trúc hệ thống</p>
+<h2 class="title">Hệ thống là một pipeline 5 bước nối tiếp</h2>
+<div class="row" style="margin-top:72px; gap:0; align-items:stretch;">
+<div class="card rise" style="--i:1; padding:32px 28px;"><p class="step-num">1</p><h3 style="font-size:32px;">Ảnh đầu vào</h3><p class="small">Người dùng tải ảnh JPG / PNG</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:2; padding:32px 28px;"><p class="step-num">2</p><h3 style="font-size:32px;">Tiền xử lý</h3><p class="small">Resize, chuyển RGB, chuẩn hóa</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card hot rise" style="--i:3; padding:32px 28px;"><p class="step-num" style="background:var(--dark); color:var(--light);">3</p><h3 style="font-size:32px;">Mô hình BLIP</h3><p class="small" style="color:var(--ink);">Phân tích ảnh, sinh câu tiếng Anh</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:4; padding:32px 28px;"><p class="step-num">4</p><h3 style="font-size:32px;">Xử lý ngôn ngữ</h3><p class="small">Dịch Anh → Việt (nếu cần)</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:5; padding:32px 28px;"><p class="step-num">5</p><h3 style="font-size:32px;">Kết quả</h3><p class="small">Câu mô tả và thời gian từng bước</p></div>
+</div>
+<div class="fade" style="--i:6; margin-top:56px; display:flex; flex-direction:column; gap:12px;">
+<p class="small" style="font-weight:700; color:var(--light);">Dữ liệu truyền giữa các bước</p>
+<p class="mono" style="font-size:26px; line-height:1.5; margin:0; color:var(--muted-dark);">file ảnh → tensor 3x384x384 → câu tiếng Anh → câu tiếng Việt → JSON</p>
+</div>
+<div class="spacer"></div>
+<p class="small fade" style="--i:7;">Python · PyTorch · Hugging Face Transformers · Pillow · Flask · HTML/CSS/JS</p>
+<aside>Đây là kiến trúc tổng thể của hệ thống. Nó là một pipeline gồm năm bước nối tiếp nhau, đầu ra của bước trước là đầu vào của bước sau.
+
+Bước một, người dùng tải ảnh lên. Bước hai, ảnh được tiền xử lý thành một tensor kích thước 3 nhân 384 nhân 384. Bước ba, cũng là bước quan trọng nhất mà em tô màu xanh, mô hình BLIP phân tích tensor đó và sinh ra câu mô tả tiếng Anh. Bước bốn dịch câu đó sang tiếng Việt. Bước năm trả kết quả về giao diện dưới dạng JSON.
+
+Mỗi bước nằm trong một file Python riêng, nên em có thể thay mô hình BLIP hoặc mô hình dịch mà không phải sửa các bước khác. Công nghệ sử dụng là Python, PyTorch, thư viện Transformers của Hugging Face, Pillow để xử lý ảnh và Flask cho web server. Ở các slide tiếp theo em sẽ đi vào chi tiết từng bước.</aside>
+</section>

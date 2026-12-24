@@ -1,0 +1,23 @@
+# Môi trường Python và cache (tạo lại theo README)
+venv/
+.python/
+.cache/
+__pycache__/
+*.pyc
+
+# Mô hình tải từ Hugging Face (~3 GB, tự tải lại khi chạy lần đầu)
+models/
+
+# File tạm
+tmp/
+
+# Ảnh mẫu không rõ bản quyền: tự thêm ảnh của bạn vào samples/
+samples/*.jpg
+samples/*.jpeg
+samples/*.png
+report/figures/fig_bear_result.jpg
+
+# Báo cáo dạng file (tạo lại bằng report/build_report.py)
+report/*.docx
+report/*.pdf
+~$*

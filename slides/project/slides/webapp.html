@@ -1,0 +1,22 @@
+<section id="webapp" class="num" lang="vi">
+<p class="eyebrow">Bước 5 · app.py, templates/, static/</p>
+<h2 class="title">Web app: kéo thả ảnh, xem từng bước chạy</h2>
+<div class="row" style="margin-top:56px; gap:56px; align-items:stretch;">
+<div style="flex:1; display:flex; flex-direction:column; gap:28px;">
+<div class="rise" style="--i:1;"><p style="font-size:32px; font-weight:700; margin:0;">Web server Flask</p><p class="body">Nạp mô hình một lần khi khởi động, dùng lại cho mọi yêu cầu</p></div>
+<div class="rise" style="--i:2;"><p style="font-size:32px; font-weight:700; margin:0;">Giao diện theo sơ đồ 5 bước</p><p class="body">Từng bước sáng lên khi chạy xong, kèm thời gian xử lý</p></div>
+<div class="rise" style="--i:3;"><p style="font-size:32px; font-weight:700; margin:0;">Báo lỗi rõ ràng</p><p class="body">File không phải JPG / PNG hoặc quá 10 MB bị từ chối</p></div>
+<div class="rise" style="--i:4;"><p style="font-size:32px; font-weight:700; margin:0;">Công cụ dòng lệnh cli.py</p><p class="body">Xử lý nhiều ảnh một lúc, xuất JSON</p></div>
+</div>
+<div class="fade" style="--i:5; width:760px; flex:none; background:var(--dark); border-radius:20px; padding:40px 44px; box-sizing:border-box; display:flex; flex-direction:column; gap:16px;">
+<p class="eyebrow" style="margin:0; color:var(--accent);">API</p>
+<p class="mono" style="font-size:24px; line-height:1.55; margin:0; color:var(--light);">POST /api/caption<br>image=bear.jpg, language=vi</p>
+<p class="mono" style="font-size:24px; line-height:1.55; margin:8px 0 0; color:var(--muted-dark);">{<br>&#160;&#160;"description": "Một con gấu nâu…",<br>&#160;&#160;"steps": [ 5 bước + thời gian ],<br>&#160;&#160;"total_ms": 13979<br>}</p>
+</div>
+</div>
+<aside>Bước cuối cùng là đưa kết quả đến người dùng qua một web app.
+
+Phía server em dùng Flask. Các mô hình được nạp vào bộ nhớ một lần khi khởi động và dùng lại cho mọi yêu cầu, nên không phải chờ nạp mô hình mỗi lần. Server cung cấp một API là POST /api/caption: gửi ảnh lên kèm ngôn ngữ mong muốn, server trả về JSON gồm câu mô tả, các câu thay thế, và thời gian của từng bước.
+
+Giao diện được thiết kế theo đúng sơ đồ năm bước em trình bày lúc nãy: người dùng kéo thả ảnh vào, các bước sáng lên lần lượt và hiển thị thời gian. Hệ thống cũng báo lỗi rõ ràng nếu file không phải JPG hoặc PNG, hoặc lớn hơn 10 MB. Ngoài ra em làm thêm công cụ dòng lệnh cli.py để xử lý nhiều ảnh một lúc. Tiếp theo em xin trình bày kết quả.</aside>
+</section>

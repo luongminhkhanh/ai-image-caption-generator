@@ -1,0 +1,23 @@
+<section id="demo" class="blue" lang="vi" data-transition="fade">
+<p class="eyebrow fade">Demo trực tiếp</p>
+<h1 class="hero rise" style="--i:1; font-size:120px;">Thử ngay với ảnh thật</h1>
+<p class="mono rise" style="--i:2; font-size:32px; margin:32px 0 0;">http://127.0.0.1:5000</p>
+<div class="spacer"></div>
+<div class="row fade" style="--i:3; gap:32px;">
+<div style="flex:1; border-top:3px solid var(--ink); padding-top:20px;"><p style="font-size:28px; font-weight:700; margin:0;">1. Ảnh gấu</p><p style="font-size:24px; margin:8px 0 0;">Xem 5 bước sáng lần lượt</p></div>
+<div style="flex:1; border-top:3px solid var(--ink); padding-top:20px;"><p style="font-size:28px; font-weight:700; margin:0;">2. Đổi sang tiếng Anh</p><p style="font-size:24px; margin:8px 0 0;">Bước dịch được bỏ qua</p></div>
+<div style="flex:1; border-top:3px solid var(--ink); padding-top:20px;"><p style="font-size:28px; font-weight:700; margin:0;">3. Ảnh do lớp gợi ý</p><p style="font-size:24px; margin:8px 0 0;">Người, đồ vật, đường phố</p></div>
+<div style="flex:1; border-top:3px solid var(--ink); padding-top:20px;"><p style="font-size:28px; font-weight:700; margin:0;">4. File sai định dạng</p><p style="font-size:24px; margin:8px 0 0;">Hệ thống báo lỗi</p></div>
+</div>
+<aside>**Trước khi lên bục:** chạy run.bat ít nhất 2 phút trước, mở sẵn http://127.0.0.1:5000, đợi huy hiệu “Mô hình sẵn sàng”. Mỗi ảnh mất khoảng 14 đến 19 giây.
+
+**Kịch bản:**
+1. Kéo thả samples/bear.jpg. Trong lúc chờ, chỉ vào sơ đồ bên phải: “Thầy cô có thể thấy các bước đang sáng lên lần lượt theo đúng pipeline em vừa trình bày.”
+2. Đọc to kết quả, so với ảnh: hệ thống nhận đúng gấu nâu, gốc cây và núi. Chỉ dòng EN là câu gốc của BLIP, và các mô tả khác đến từ sampling.
+3. Chỉ thời gian dưới mỗi bước: phần lớn thời gian nằm ở bước BLIP.
+4. Đổi ngôn ngữ sang Tiếng Anh, chạy lại: bước dịch được bỏ qua.
+5. Mời thầy cô hoặc các bạn gợi ý một ảnh; dùng ảnh dự phòng trong samples/ nếu không có.
+6. Tải một file không phải ảnh để cho thấy thông báo lỗi.
+
+**Nếu demo lỗi hoặc quá chậm:** chuyển ngay sang video quay sẵn, không debug trước lớp.</aside>
+</section>

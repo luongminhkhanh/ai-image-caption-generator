@@ -1,0 +1,39 @@
+<section id="timing" class="dark num" lang="vi">
+<p class="eyebrow">Kết quả định lượng</p>
+<h2 class="title">Mỗi ảnh mất 14 giây trên CPU, phần lớn ở bước BLIP</h2>
+<div class="row" style="margin-top:72px; gap:72px; align-items:flex-start;">
+<div style="flex:1; display:flex; flex-direction:column; gap:36px;">
+<div class="rise" style="--i:1; display:flex; align-items:center; gap:24px;">
+<p style="width:260px; flex:none; font-size:28px; margin:0; color:var(--light);">Tiền xử lý</p>
+<div style="width:10px; height:48px; background:var(--muted-dark); border-radius:4px; flex:none;"></div>
+<p style="font-size:28px; font-weight:700; margin:0; color:var(--light);">0,1 s</p>
+</div>
+<div class="rise" style="--i:2; display:flex; align-items:center; gap:24px;">
+<p style="width:260px; flex:none; font-size:28px; margin:0; color:var(--light);">BLIP sinh câu</p>
+<div style="width:740px; height:48px; background:var(--accent); border-radius:4px; flex:none;"></div>
+<p style="font-size:28px; font-weight:700; margin:0; color:var(--light);">11,4 s</p>
+</div>
+<div class="rise" style="--i:3; display:flex; align-items:center; gap:24px;">
+<p style="width:260px; flex:none; font-size:28px; margin:0; color:var(--light);">Dịch Anh → Việt</p>
+<div style="width:163px; height:48px; background:var(--muted-dark); border-radius:4px; flex:none;"></div>
+<p style="font-size:28px; font-weight:700; margin:0; color:var(--light);">2,5 s</p>
+</div>
+<p class="small fade" style="--i:4; margin-top:8px;">Đo qua web API, mô hình đã nạp sẵn · Core i5-1135G7, RAM 7,7 GB, không GPU</p>
+</div>
+<div class="card fade" style="--i:5; width:420px; flex:none; padding:40px;">
+<p style="font-size:96px; font-weight:800; line-height:1; margin:0; color:var(--accent);">14,0 s</p>
+<p class="body">tổng thời gian một ảnh, đạt yêu cầu dưới 30 giây</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="fade" style="--i:6; border-left:6px solid var(--warm); padding:8px 0 8px 32px;">
+<p class="body" style="color:var(--light);">Chất lượng trên tập ảnh tự thu thập: BLEU-4 [__] · CIDEr [__] · đánh giá thủ công [__]% câu đúng</p>
+</div>
+<aside>Về kết quả định lượng, trước hết là hiệu năng. Em đo trên laptop Core i5 thế hệ 11, RAM 7,7 GB, không có GPU.
+
+Một ảnh mất tổng cộng 14 giây, đạt yêu cầu em đặt ra là dưới 30 giây. Tiền xử lý gần như không đáng kể, chỉ 0,1 giây. Bước BLIP chiếm phần lớn, 11,4 giây, tức khoảng 80% thời gian, vì mỗi ảnh phải chạy mô hình ba lần để sinh ba loại câu. Bước dịch mất 2,5 giây.
+
+Về chất lượng mô tả, với bài toán sinh văn bản thì không dùng accuracy hay confusion matrix được, mà dùng các thang đo BLEU và CIDEr, so câu sinh ra với các câu mẫu do người viết. Trên tập ảnh em tự thu thập, kết quả là: BLEU-4 [__], CIDEr [__], và [__]% câu được đánh giá thủ công là đúng.
+
+[Ghi chú cho người trình bày: điền số liệu sau khi chạy đánh giá; nếu chưa có thì nói rõ đây là phần đang thực hiện.]</aside>
+</section>

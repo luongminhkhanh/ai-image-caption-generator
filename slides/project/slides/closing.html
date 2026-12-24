@@ -1,0 +1,23 @@
+<section id="closing" class="dark" lang="vi">
+<img src="/_blob/5180ddbf33169478e8052c5a6afdb1b4" alt="" data-alt="decorative" style="position:absolute; left:1280px; top:0; width:640px; height:1080px; object-fit:cover; opacity:0.55;">
+<div style="width:1040px; display:flex; flex-direction:column; height:824px;">
+<p class="eyebrow fade">Kết luận</p>
+<h1 class="hero rise" style="--i:1;">Cảm ơn thầy cô đã lắng nghe</h1>
+<div class="rise" style="--i:2; margin-top:56px; display:flex; flex-direction:column; gap:20px;">
+<p style="font-size:32px; line-height:1.4; margin:0; color:var(--light);"><span style="color:var(--accent);">1.</span> Pipeline 5 bước: tiền xử lý DIP, BLIP, dịch Anh – Việt</p>
+<p style="font-size:32px; line-height:1.4; margin:0; color:var(--light);"><span style="color:var(--accent);">2.</span> Chạy offline trên laptop, 14 giây mỗi ảnh</p>
+<p style="font-size:32px; line-height:1.4; margin:0; color:var(--light);"><span style="color:var(--accent);">3.</span> Web app đóng gói, demo được trên ảnh thật</p>
+</div>
+<div class="spacer"></div>
+<p class="lead fade" style="--i:3; color:var(--accent); font-weight:600;">Em xin sẵn sàng trả lời câu hỏi.</p>
+</div>
+<aside>**Lời kết (nói):** Tóm lại, em đã xây dựng hoàn chỉnh một hệ thống sinh mô tả ảnh bằng tiếng Việt gồm năm bước: tiền xử lý ảnh, mô hình BLIP, hậu xử lý, dịch sang tiếng Việt và web app. Hệ thống chạy hoàn toàn offline trên laptop, khoảng 14 giây mỗi ảnh, và đã được đóng gói để demo trên ảnh thật. Em xin cảm ơn thầy cô và các bạn đã lắng nghe, em xin sẵn sàng trả lời câu hỏi.
+
+**Chuẩn bị hỏi đáp:**
+- *Tại sao không tự huấn luyện CNN + LSTM?* BLIP đã học từ khoảng 129 triệu cặp ảnh – văn bản, vượt xa mô hình tự huấn luyện trên máy cá nhân; CNN + LSTM là hướng cũ (2015).
+- *Phần nào em tự làm?* Thiết kế pipeline, tiền xử lý, chiến lược sinh 3 loại câu, hậu xử lý và ghép câu hậu cảnh, web app + API, tối ưu chạy trên máy ít RAM.
+- *Phần DIP ở đâu?* Xoay theo EXIF (biến đổi hình học), chuyển không gian màu và ghép alpha, nội suy Lanczos khi thu nhỏ, chuẩn hóa z-score theo kênh.
+- *Beam search khác sampling?* Beam giữ 5 câu xác suất cao nhất mỗi bước, cho câu ổn định; sampling chọn ngẫu nhiên trong nhóm từ chiếm 90% xác suất, cho câu đa dạng.
+- *Vì sao không dùng Google Dịch?* Chạy offline, không phụ thuộc API trả phí, không gửi ảnh người dùng ra ngoài.
+- *Đánh giá thế nào?* BLEU, CIDEr so với câu mẫu do người viết, trên tập ảnh tự thu thập, cộng đánh giá thủ công.</aside>
+</section>

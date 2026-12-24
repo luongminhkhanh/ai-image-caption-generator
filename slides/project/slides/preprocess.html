@@ -1,0 +1,23 @@
+<section id="preprocess" class="num" lang="vi">
+<p class="eyebrow">Bước 2 · preprocessing.py</p>
+<h2 class="title">Tiền xử lý đưa mọi ảnh về đúng dạng BLIP cần</h2>
+<div class="row" style="margin-top:56px; gap:64px; align-items:flex-start;">
+<div style="flex:1; display:flex; flex-direction:column; gap:22px;">
+<div class="rise" style="--i:1; display:flex; gap:24px; align-items:center;"><p class="step-num">1</p><p class="body"><b style="color:var(--ink);">Kiểm tra:</b> chỉ nhận JPEG / PNG, tối đa 10 MB</p></div>
+<div class="rise" style="--i:2; display:flex; gap:24px; align-items:center;"><p class="step-num">2</p><p class="body"><b style="color:var(--ink);">Xoay theo EXIF:</b> sửa ảnh điện thoại bị nằm ngang</p></div>
+<div class="rise" style="--i:3; display:flex; gap:24px; align-items:center;"><p class="step-num">3</p><p class="body"><b style="color:var(--ink);">Chuyển RGB:</b> PNG trong suốt ghép lên nền trắng</p></div>
+<div class="rise" style="--i:4; display:flex; gap:24px; align-items:center;"><p class="step-num">4</p><p class="body"><b style="color:var(--ink);">Resize:</b> cạnh dài nhất ≤ 512 px, giữ tỉ lệ</p></div>
+<div class="rise" style="--i:5; display:flex; gap:24px; align-items:center;"><p class="step-num">5</p><p class="body"><b style="color:var(--ink);">Chuẩn hóa:</b> 384x384, trừ mean, chia std</p></div>
+</div>
+<div class="fade" style="--i:6; width:640px; flex:none; background:var(--dark); border-radius:20px; padding:44px 48px; box-sizing:border-box; display:flex; flex-direction:column; gap:20px;">
+<p class="eyebrow" style="margin:0; color:var(--accent);">Ví dụ: ảnh gấu</p>
+<p class="mono" style="font-size:30px; line-height:1.5; margin:0; color:var(--light);">JPEG 3840x2160<br>↓<br>RGB 512x288<br>↓<br>tensor 3x384x384</p>
+<p class="small" style="color:var(--muted-dark); margin-top:8px;">Mất 0,1 giây</p>
+</div>
+</div>
+<aside>Bước tiền xử lý nằm trong file preprocessing.py và gồm năm việc.
+
+Một, kiểm tra đầu vào: chỉ nhận JPEG và PNG, tối đa 10 MB. Em kiểm tra định dạng thật của file bằng thư viện Pillow, chứ không chỉ dựa vào đuôi file, để tránh file giả mạo. Hai, xoay ảnh theo thông tin EXIF: ảnh chụp bằng điện thoại thường lưu hướng xoay trong EXIF, nếu bỏ qua thì mô hình sẽ nhìn thấy ảnh bị nằm ngang. Ba, chuyển về RGB ba kênh: ảnh PNG có nền trong suốt được ghép lên nền trắng. Bốn, resize giữ nguyên tỉ lệ để cạnh dài nhất không quá 512 pixel, giúp tiết kiệm bộ nhớ. Năm, chuẩn hóa: đưa ảnh về 384 nhân 384, chia giá trị pixel cho 255, rồi trừ mean và chia độ lệch chuẩn, đúng như cách BLIP đã được huấn luyện.
+
+Ví dụ với ảnh gấu: ảnh gốc 4K 3840 nhân 2160 được thu về 512 nhân 288, rồi thành tensor 3 nhân 384 nhân 384. Toàn bộ bước này chỉ mất khoảng 0,1 giây.</aside>
+</section>

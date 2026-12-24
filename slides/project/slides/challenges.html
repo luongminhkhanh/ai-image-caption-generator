@@ -1,0 +1,18 @@
+<section id="challenges" class="num" lang="vi">
+<p class="eyebrow">Khó khăn và cách giải quyết</p>
+<h2 class="title">Thiếu RAM là trở ngại lớn nhất khi chạy mô hình</h2>
+<table class="fade" style="--i:1; margin-top:56px; width:100%; font-size:26px; color:var(--ink);">
+<tr><th style="width:30%; background:var(--card);">Khó khăn</th><th style="width:33%; background:var(--card);">Nguyên nhân</th><th style="background:var(--card);">Cách giải quyết</th></tr>
+<tr><td>Chương trình dừng đột ngột khi nạp BLIP-large</td><td>Máy chỉ còn khoảng 1 GB RAM trống</td><td>Dùng BLIP-base, nạp dạng bfloat16 (giảm một nửa RAM)</td></tr>
+<tr><td>Không tải được mô hình</td><td>Ổ C đầy, thư viện lưu mô hình vào ổ C</td><td>Đưa Python, thư viện, mô hình vào thư mục dự án trên ổ D</td></tr>
+<tr><td>Câu mô tả ngắn, thiếu hậu cảnh</td><td>BLIP học từ caption ngắn kiểu COCO</td><td>Thêm lần sinh có prompt “in the background,”</td></tr>
+<tr><td>Từ vô nghĩa “arafed”</td><td>Lỗi đã biết của BLIP</td><td>Lọc bằng biểu thức chính quy</td></tr>
+</table>
+<aside>Trong quá trình làm, em gặp bốn khó khăn chính.
+
+Khó khăn lớn nhất là bộ nhớ. Ban đầu em dùng BLIP-large, bản cho chất lượng tốt hơn, nhưng chương trình dừng đột ngột khi nạp mô hình vì máy chỉ còn khoảng 1 GB RAM trống. Em chuyển sang BLIP-base và nạp mô hình ở dạng bfloat16, giảm khoảng một nửa bộ nhớ, và hệ thống chạy ổn định.
+
+Thứ hai, ổ C của máy bị đầy nên không tải được mô hình về. Em cấu hình để toàn bộ Python, thư viện, mô hình và file tạm nằm trong thư mục dự án trên ổ D. Việc này cũng giúp sản phẩm tự chứa trong một thư mục, dễ đóng gói.
+
+Thứ ba, BLIP thường chỉ mô tả đối tượng chính, nên em thêm lần sinh có điều kiện với prompt “in the background” như đã trình bày. Và cuối cùng, BLIP hay sinh ra từ vô nghĩa “arafed”, em lọc bỏ bằng biểu thức chính quy.</aside>
+</section>

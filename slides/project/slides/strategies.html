@@ -1,0 +1,21 @@
+<section id="strategies" class="num" lang="vi">
+<p class="eyebrow">Bước 3 · Chiến lược sinh câu</p>
+<h2 class="title">Mỗi ảnh được BLIP sinh ba loại câu khác nhau</h2>
+<div class="row" style="margin-top:56px; align-items:stretch;">
+<div class="card rise" style="--i:1;"><p class="tag">Beam search · 5 nhánh</p><h3>Câu chính</h3><p class="body">Giữ 5 câu có xác suất cao nhất ở mỗi bước, cho câu ổn định, chính xác</p><div class="spacer"></div><p class="small mono" style="color:var(--ink);">A brown bear sitting on top of a dead tree.</p></div>
+<div class="card rise" style="--i:2;"><p class="tag">Prompt có điều kiện</p><h3>Câu hậu cảnh</h3><p class="body">Mồi cho mô hình bằng “in the background,” để nó tả phía sau</p><div class="spacer"></div><p class="small mono" style="color:var(--ink);">In the background is a mountain.</p></div>
+<div class="card rise" style="--i:3;"><p class="tag">Nucleus sampling · top-p 0,9</p><h3>Câu thay thế</h3><p class="body">Chọn ngẫu nhiên trong nhóm từ chiếm 90% xác suất, cho cách diễn đạt đa dạng</p><div class="spacer"></div><p class="small mono" style="color:var(--ink);">Gấu nâu ngồi trên khúc gỗ. (đã dịch)</p></div>
+</div>
+<div class="fade" style="--i:4; margin-top:40px; border-left:6px solid var(--accent); padding:8px 0 8px 32px;">
+<p class="body"><b style="color:var(--ink);">Hậu xử lý:</b> lọc từ rác “arafed”, bỏ từ lặp, viết hoa đầu câu; bỏ câu hậu cảnh nếu trùng hơn 80% với câu chính.</p>
+</div>
+<aside>Một điểm em tự thiết kế trong dự án là cách gọi mô hình. Thay vì chỉ sinh một câu, mỗi ảnh được BLIP sinh ra ba loại câu.
+
+Loại thứ nhất là câu chính, dùng beam search với 5 nhánh: ở mỗi bước, mô hình giữ lại 5 câu dở dang có xác suất cao nhất, cuối cùng chọn câu tốt nhất. Cách này cho câu ổn định và chính xác.
+
+Loại thứ hai là câu hậu cảnh. BLIP thường chỉ mô tả đối tượng chính, nên em mồi cho nó bằng cụm từ “in the background,”, buộc mô hình viết tiếp phần mô tả phía sau. Với ảnh gấu, nó viết ra “a mountain”, và em ghép lại thành câu “In the background is a mountain”.
+
+Loại thứ ba là các câu thay thế, dùng nucleus sampling với top-p bằng 0,9: mô hình chọn ngẫu nhiên trong nhóm từ có tổng xác suất 90%, nên mỗi lần chạy cho cách diễn đạt khác nhau.
+
+Cuối cùng là bước hậu xử lý: BLIP có một lỗi đã biết là hay sinh ra từ vô nghĩa “arafed”, em lọc bỏ nó, bỏ từ lặp, viết hoa đầu câu, và bỏ câu hậu cảnh nếu nó gần như lặp lại câu chính.</aside>
+</section>

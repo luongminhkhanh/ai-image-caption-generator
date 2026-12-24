@@ -1,0 +1,25 @@
+<section id="blip" class="dark num" lang="vi">
+<p class="eyebrow">Bước 3 · captioner.py</p>
+<h2 class="title">BLIP: bộ mã hóa ảnh nối với bộ giải mã sinh câu</h2>
+<div class="row" style="margin-top:64px; gap:0; align-items:stretch;">
+<div class="card rise" style="--i:1; padding:32px 28px;"><p class="tag">Đầu vào</p><h3 style="font-size:32px;">Ảnh 384x384</h3><p class="small">Tensor đã chuẩn hóa</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:2; padding:32px 28px;"><p class="tag">Mã hóa ảnh</p><h3 style="font-size:32px;">Vision Transformer</h3><p class="small">Chia ảnh thành 576 mảnh 16x16</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:3; padding:32px 28px;"><p class="tag">Biểu diễn</p><h3 style="font-size:32px;">Vector đặc trưng</h3><p class="small">Mỗi mảnh thành một vector</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card hot rise" style="--i:4; padding:32px 28px;"><p class="tag">Giải mã văn bản</p><h3 style="font-size:32px;">Transformer decoder</h3><p class="small" style="color:var(--ink);">Cross-attention, sinh từng từ</p></div>
+<x-connector style="width:48px; height:2px; align-self:center; color:var(--muted-dark);"></x-connector>
+<div class="card rise" style="--i:5; padding:32px 28px;"><p class="tag">Đầu ra</p><h3 style="font-size:32px;">Câu tiếng Anh</h3><p class="small mono">“a brown bear sitting…”</p></div>
+</div>
+<div class="row fade" style="--i:6; margin-top:56px; gap:48px;">
+<div style="flex:1;"><p style="font-size:44px; font-weight:700; margin:0; color:var(--accent);">2022</p><p class="small">Salesforce công bố BLIP</p></div>
+<div style="flex:1;"><p style="font-size:44px; font-weight:700; margin:0; color:var(--accent);">129 triệu</p><p class="small">cặp ảnh – văn bản để huấn luyện</p></div>
+<div style="flex:1.4;"><p style="font-size:44px; font-weight:700; margin:0; color:var(--accent);">CapFilt</p><p class="small">tự sinh caption rồi lọc bỏ caption nhiễu từ web</p></div>
+</div>
+<aside>Bước ba là trái tim của hệ thống: mô hình BLIP, viết tắt của Bootstrapping Language-Image Pre-training, do Salesforce công bố năm 2022.
+
+BLIP có hai phần chính. Phần thứ nhất là bộ mã hóa ảnh Vision Transformer. Nó chia ảnh 384 nhân 384 thành 576 mảnh nhỏ kích thước 16 nhân 16, rồi biến mỗi mảnh thành một vector đặc trưng. Nhờ cơ chế self-attention, mỗi mảnh có thể “nhìn” toàn bộ bức ảnh, khác với mạng CNN chỉ nhìn từng vùng cục bộ. Phần thứ hai là bộ giải mã văn bản. Nó sinh câu từng từ một, và ở mỗi bước nó dùng cross-attention để nhìn lại các vector đặc trưng của ảnh, xem nên viết từ gì tiếp theo.
+
+BLIP được huấn luyện trên khoảng 129 triệu cặp ảnh và văn bản. Điểm mới của BLIP là kỹ thuật CapFilt: mô hình tự sinh caption cho ảnh lấy từ web, rồi một bộ lọc loại bỏ các caption sai hoặc nhiễu. Nhờ vậy dữ liệu huấn luyện sạch hơn và câu sinh ra chính xác hơn. Trong dự án em dùng trực tiếp mô hình đã huấn luyện sẵn, tức là transfer learning, chưa fine-tune thêm.</aside>
+</section>

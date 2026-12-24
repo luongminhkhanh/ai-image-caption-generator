@@ -1,0 +1,19 @@
+<section id="translate" class="num" lang="vi">
+<p class="eyebrow">Bước 4 · translator.py</p>
+<h2 class="title">Câu tiếng Anh được dịch offline sang tiếng Việt</h2>
+<div class="row" style="margin-top:56px; gap:0; align-items:stretch;">
+<div class="card rise" style="--i:1; padding:40px 44px;"><p class="tag">Tiếng Anh · BLIP</p><p lang="en" style="font-size:32px; line-height:1.45; margin:0;">A brown bear sitting on top of a dead tree. In the background is a mountain.</p></div>
+<x-connector style="width:72px; height:2px; align-self:center; color:var(--muted);"></x-connector>
+<div class="card hot rise" style="--i:2; padding:40px 44px;"><p class="tag">Tiếng Việt · envit5</p><p style="font-size:32px; line-height:1.45; margin:0; font-weight:600;">Một con gấu nâu ngồi trên một cái cây chết. Phía sau là một ngọn núi.</p></div>
+</div>
+<div class="row fade" style="--i:3; margin-top:56px; gap:48px;">
+<div style="flex:1.3;"><p style="font-size:32px; font-weight:700; margin:0;">VietAI/envit5-translation</p><p class="small">Mô hình T5 huấn luyện riêng cho cặp Anh – Việt</p></div>
+<div style="flex:1;"><p style="font-size:32px; font-weight:700; margin:0;">Dịch theo lô</p><p class="small">5 câu cùng lúc, beam search 4 nhánh</p></div>
+<div style="flex:1;"><p style="font-size:32px; font-weight:700; margin:0;">Chạy offline</p><p class="small">Không cần Internet hay API trả phí</p></div>
+</div>
+<aside>Bước bốn là xử lý ngôn ngữ. BLIP chỉ sinh được tiếng Anh, nên em cần dịch sang tiếng Việt.
+
+Em dùng mô hình VietAI/envit5-translation. Đây là mô hình T5 do nhóm VietAI huấn luyện riêng cho cặp ngôn ngữ Anh – Việt, và nó chạy hoàn toàn trên máy, không cần Internet. Em không dùng Google Dịch vì muốn hệ thống chạy offline, không phụ thuộc API trả phí, và không phải gửi ảnh hay nội dung của người dùng ra ngoài.
+
+Để nhanh hơn, tất cả các câu, gồm câu chính, câu hậu cảnh và các câu thay thế, được dịch cùng một lô, dùng beam search 4 nhánh. Như thầy cô thấy trên slide, câu tiếng Anh “A brown bear sitting on top of a dead tree” được dịch thành “Một con gấu nâu ngồi trên một cái cây chết. Phía sau là một ngọn núi.” Nếu người dùng chọn kết quả tiếng Anh, bước này được bỏ qua.</aside>
+</section>

@@ -1,0 +1,144 @@
+:root {
+  --dark: #12151C;
+  --panel: #1F2430;
+  --panel-line: #343B4A;
+  --light: #F4F2ED;
+  --card: #E8E5DD;
+  --ink: #171A22;
+  --muted: #4E5566;
+  --muted-dark: #B7BFCC;
+  --accent: #4EA1FF;
+  --accent-ink: #1F6FD1;
+  --warm: #F2A65A;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', Arial, sans-serif;
+  color: var(--ink);
+}
+
+section {
+  padding: 128px;
+  background: var(--light);
+  color: var(--ink);
+  box-sizing: border-box;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+}
+
+section.dark { background: var(--dark); color: var(--light); }
+section.blue { background: var(--accent); color: var(--ink); }
+
+section.num { padding: 128px 128px 160px; }
+section.num::after {
+  content: counter(page);
+  position: absolute;
+  right: 128px;
+  bottom: 64px;
+  font-size: 24px;
+  color: var(--muted);
+}
+section.dark.num::after { color: var(--muted-dark); }
+
+/* Type scale: 96 / 72 / 44 / 32 / 24 */
+.eyebrow {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin: 0 0 20px;
+}
+section.dark .eyebrow { color: var(--accent); }
+section.blue .eyebrow { color: var(--ink); }
+
+h1.hero {
+  font-size: 96px;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 0;
+}
+h2.title {
+  font-size: 72px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  max-width: 1500px;
+}
+.lead {
+  font-size: 32px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 24px 0 0;
+  max-width: 1400px;
+}
+section.dark .lead { color: var(--muted-dark); }
+
+.body { font-size: 28px; line-height: 1.5; color: var(--muted); margin: 0; }
+section.dark .body { color: var(--muted-dark); }
+.small { font-size: 24px; line-height: 1.45; color: var(--muted); margin: 0; }
+section.dark .small { color: var(--muted-dark); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+/* Cards */
+.row { display: flex; gap: 32px; }
+.card {
+  flex: 1;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 40px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+section.dark .card { background: var(--panel); border: 1px solid var(--panel-line); }
+.card h3 { font-size: 36px; font-weight: 700; line-height: 1.2; margin: 0; }
+.card .tag {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-ink);
+  margin: 0;
+}
+section.dark .card .tag { color: var(--accent); }
+.card.hot { background: var(--accent); }
+.card.hot h3, .card.hot .body, .card.hot .tag { color: var(--ink); }
+section.dark .card.hot { background: var(--accent); border-color: var(--accent); }
+
+.spacer { flex: 1; }
+
+/* Quote of a model output */
+.quote {
+  font-size: 44px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+}
+
+/* Numbered steps */
+.step-num {
+  font-size: 24px;
+  font-weight: 700;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--accent);
+  color: var(--ink);
+  text-align: center;
+  align-content: center;
+  margin: 0;
+  flex: none;
+}
+
+/* Arrival motion */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.rise { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fade { animation: fadein 700ms ease both; animation-delay: calc(var(--i, 0) * 120ms); }
